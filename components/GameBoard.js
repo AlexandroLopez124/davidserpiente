@@ -46,6 +46,10 @@ const GameBoard = () => {
   useEffect(() => {
     if (paused || gameOver) return;
 
+    // 🔹 Calcular velocidad dinámica según el puntaje
+    const speed = Math.max(60, 200 - score * 20); 
+    // 200ms al inicio, cada punto reduce 20ms, mínimo 60ms
+
     const interval = setInterval(() => {
       setSnake((prev) => {
         const newHead = [prev[0][0] + dir[0], prev[0][1] + dir[1]];
@@ -86,10 +90,10 @@ const GameBoard = () => {
         lastDir.current = dir;
         return newSnake;
       });
-    }, 200);
+    }, speed);
 
     return () => clearInterval(interval);
-  }, [dir, paused, gameOver, food]);
+  }, [dir, paused, gameOver, food, score]); // 🔹 agregamos score como dependencia
 
   // ✅ teclado solo en web
   useEffect(() => {
